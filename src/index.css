@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --font-cinzel: "Cinzel", serif;
+  --font-orbitron: "Orbitron", sans-serif;
+  --font-sans: "Space Grotesk", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #07080d;
+    color: #f8fafc;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #07080d;
+    overflow-x: hidden;
+  }
+}
+
+.font-cinzel {
+  font-family: var(--font-cinzel);
+}
+
+.font-orbitron {
+  font-family: var(--font-orbitron);
+}
+
+/* Custom Multiverse Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07080d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1b5e3a, #38bdf8, #c8102e, #7e22ce);
+  border-radius: 9999px;
+}
+
+/* Frosted Dark Glass Panel */
+.glass-panel-dark {
+  background: rgba(15, 18, 28, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Metallic Silver Typography (Doctor Doom) */
+.text-doom-silver {
+  background: linear-gradient(180deg, #ffffff 0%, #d4dcd9 42%, #8c9995 75%, #c7d1ce 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Metallic Gold Typography */
+.text-metallic-gold {
+  background: linear-gradient(180deg, #fff6d6 0%, #f2a900 52%, #b47300 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Faint Multiverse Grid */
+.bg-multiverse-grid {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+.bg-tactical-grid {
+  background-size: 44px 44px;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+}
+
+.bg-wakanda-pattern {
+  background-image: radial-gradient(rgba(192, 132, 252, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Keyframe Animations */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse-slow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(600%);
+  }
+}
+
+@keyframes galaxy-drift {
+  0%, 100% {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.12) translate3d(-1.5%, -1.5%, 0);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 28s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spin-reverse-slow 22s linear infinite;
+}
+
+.animate-scanline {
+  animation: scanline 5.5s linear infinite;
+}
+
+.animate-galaxy-drift {
+  animation: galaxy-drift 28s ease-in-out infinite;
+}
