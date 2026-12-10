@@ -504,7 +504,8 @@ export const eventConfig = {
     ],
     address:
       'Madhav Institute of Technology & Science (MITS), Race Course Road, Gole Ka Mandir, Gwalior, Madhya Pradesh — 474005',
-    mapEmbedUrl: '',
+    mapEmbedUrl:
+      'https://maps.google.com/maps?q=Madhav%20Institute%20of%20Technology%20%26%20Science%2C%20Gwalior&t=&z=15&ie=UTF8&iwloc=&output=embed',
     formEndpoint: '',
   },
 };
