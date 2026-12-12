@@ -13,16 +13,17 @@ export default function Contact() {
           className="mb-10 grid grid-cols-1 items-center gap-8 md:grid-cols-12 lg:mb-14"
         >
           <div className="md:col-span-7">
-            <p className="mb-2 font-orbitron text-xs font-semibold tracking-[0.25em] text-emerald-300 uppercase">
-              Location
-            </p>
+            <div className="glass-panel-dark mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/35 px-4 py-1.5 font-orbitron text-[11px] font-semibold tracking-[0.2em] text-emerald-300 uppercase">
+              <Radio className="h-3.5 w-3.5 text-emerald-300" />
+              Black Widow // Classified Comms
+            </div>
             <h1 className="font-cinzel text-3xl font-black tracking-wider text-white uppercase sm:text-4xl lg:text-5xl">
               <span className="bg-gradient-to-r from-emerald-300 via-white to-cyan-500 bg-clip-text text-transparent">
-                Offline Venue
+                {eventConfig.contact.heading}
               </span>
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              {eventConfig.contact.address}
+              {eventConfig.contact.subheading}
             </p>
           </div>
           <div className="relative mx-auto w-full max-w-sm md:col-span-5 md:max-w-none">
@@ -91,19 +92,29 @@ export default function Contact() {
               <h2 className="mt-1 font-orbitron text-xl font-bold text-white sm:text-2xl">
                 Support Helpline
               </h2>
-              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="mt-4 flex items-center gap-3">
+                <p className="shrink-0 font-orbitron text-[10px] font-semibold tracking-[0.18em] text-slate-300 uppercase">
+                  Events &amp; Operations
+                </p>
+                <span className="h-px flex-1 bg-gradient-to-r from-emerald-300/60 to-transparent" />
+              </div>
+              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {eventConfig.contact.phones.map((phone) => (
                   <div
-                    key={phone.label}
+                    key={phone.name}
                     className="rounded-2xl border border-emerald-300/15 bg-black/30 p-4 transition hover:border-emerald-300/40"
                   >
                     <p className="font-orbitron text-[10px] font-semibold tracking-widest text-emerald-200 uppercase">
-                      {phone.label}
+                      {phone.position}
                     </p>
-                    <p className="mt-1 flex items-center gap-2 text-sm font-medium text-white">
+                    <h3 className="mt-1 text-sm font-semibold text-white">{phone.name}</h3>
+                    <a
+                      href={`tel:+91${phone.number.replace(/\s/g, '')}`}
+                      className="mt-2 flex items-center gap-2 text-sm font-medium text-slate-200 transition hover:text-emerald-300"
+                    >
                       <Phone className="h-4 w-4 shrink-0 text-emerald-300" />
                       {phone.number}
-                    </p>
+                    </a>
                   </div>
                 ))}
               </div>

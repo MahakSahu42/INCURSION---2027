@@ -279,7 +279,13 @@ export default function Team() {
             transition={{ duration: 0.25 }}
             className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
           >
-            {activeCategory.members.map((member, idx) => (
+            {activeCategory.members.length === 0 ? (
+              <div className="col-span-full rounded-2xl border border-dashed border-[#2563EB]/30 py-10 text-center">
+                <p className="font-orbitron text-xs tracking-[0.18em] text-slate-400 uppercase">
+                  Team Members To Be Added
+                </p>
+              </div>
+            ) : activeCategory.members.map((member, idx) => (
               <motion.div
                 key={`${activeCategory.id}-${idx}`}
                 whileHover={{ y: -6 }}
@@ -306,7 +312,7 @@ export default function Team() {
 
                   <div className="min-w-0 flex-1">
                     <span className="font-orbitron text-[10px] tracking-[0.18em] text-[#F59E0B] uppercase">
-                      {activeCategory.label}
+                      {member.cardLabel || activeCategory.label}
                     </span>
                     <h3 className="mt-1 truncate font-cinzel text-base font-bold text-white">
                       {member.name}
@@ -317,19 +323,18 @@ export default function Team() {
                   </div>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
-                  <span className="font-orbitron text-[10px] tracking-widest text-slate-400">
-                    MITS GWALIOR
-                  </span>
-                  <a
-                    href={member.linkedin || 'https://linkedin.com'}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#2563EB]/45 bg-[#2563EB]/15 px-3 py-1.5 font-orbitron text-[10px] text-[#93c5fd] transition hover:border-[#F59E0B] hover:text-[#F59E0B]"
-                  >
-                    <Linkedin className="h-3.5 w-3.5" />
-                    <span>LINKEDIN</span>
-                  </a>
+                <div className="mt-5 flex items-center justify-start border-t border-white/10 pt-4">
+                  {member.linkedin ? (
+                    <a
+                      href={member.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#2563EB]/45 bg-[#2563EB]/15 px-3 py-1.5 font-orbitron text-[10px] text-[#93c5fd] transition hover:border-[#F59E0B] hover:text-[#F59E0B]"
+                    >
+                      <Linkedin className="h-3.5 w-3.5" />
+                      <span>LINKEDIN</span>
+                    </a>
+                  ) : null}
                 </div>
               </motion.div>
             ))}
