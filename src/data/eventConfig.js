@@ -7,17 +7,19 @@
 
 export const eventConfig = {
   identity: {
-    name: 'INCURSION 2027',
+    name: 'IN(C)URSION 2027',
     taglineLine1: 'ONE REALITY.',
     taglineLine2: 'INFINITE POSSIBILITIES.',
-    eventType: 'NATIONAL LEVEL HACKATHON',
-    clubName: 'INNOVATION AND DIY CLUB',
+    eventType: '12-HOUR NATIONAL-LEVEL HACKATHON',
+    clubName: 'INNOVATION & DIY CLUB',
     institution: 'MADHAV INSTITUTE OF TECHNOLOGY & SCIENCE (MITS), GWALIOR',
     institutionShort: 'MITS GWALIOR',
-    copyright: '© 2027 INCURSION. ALL RIGHTS RESERVED.',
+    venue: '[INSERT CONFIRMED VENUE NAME], MITS Gwalior',
+    copyright: '© 2027 IN(C)URSION. ALL RIGHTS RESERVED.',
   },
 
   images: {
+    clubLogo: '/images/club-logo.jpg',
     doomThrone: '/images/doom-throne.jpg',
     doomCharacter: '/images/doom-character.jpg',
     doomEyes: '/images/doom-eyes.jpg',
@@ -49,8 +51,8 @@ export const eventConfig = {
   links: {
     registrationUrl: '',
     guidelinesPdfUrl: '',
-    instagram: 'https://instagram.com',
-    linkedin: 'https://linkedin.com',
+    instagram: 'https://www.instagram.com/innovation_and_diy_mits?jplx=bHkyOHpmdGNnNG9w',
+    linkedin: 'https://www.linkedin.com/company/innovation-and-diy-club/',
   },
 
   navItems: [
@@ -65,30 +67,38 @@ export const eventConfig = {
   ],
 
   about: {
-    heading: 'THE INITIATIVE BEGINS HERE.',
+    heading: 'BEYOND BOUNDARIES. INTO NEW REALITIES.',
     paragraphs: [
-      'Welcome to INCURSION 2027, a national-level hackathon organised by the Innovation and DIY Club of MITS Gwalior.',
-      'Bringing together innovators, developers, designers and technology enthusiasts from across the country, INCURSION provides a platform to transform ambitious ideas into meaningful solutions.',
-      'Different minds. Different dimensions. One mission.',
+      'IN(C)URSION 2027 is a national-level, 12-hour hackathon organised by the Innovation & DIY Club of MITS Gwalior. Inspired by the idea of multiple realities converging, the event brings together creative thinkers, problem-solvers, and aspiring innovators to tackle real-world challenges.',
+      'With dedicated Software and Hardware problem statement tracks, participants will collaborate, experiment, and transform bold ideas into meaningful solutions.',
+      "It's more than a competition — it's an opportunity to innovate, connect, and build something that matters.",
     ],
+    mission: {
+      heading: 'OUR MISSION',
+      description:
+        'Our mission is to encourage innovation, interdisciplinary collaboration, practical problem-solving, and technology-driven solutions — empowering builders to prototype impactful ideas within an intense 12-hour hackathon sprint.',
+    },
     cards: [
       {
         id: 'innovate',
-        title: 'INNOVATE',
-        code: 'DIR-01',
-        description: 'Break conventional boundaries and engineer solutions built for emerging realities.',
+        title: '01 — INNOVATE',
+        code: 'PILLAR 01',
+        description:
+          'Challenge conventional thinking. Explore new possibilities and develop solutions that address real-world problems.',
       },
       {
         id: 'collaborate',
-        title: 'COLLABORATE',
-        code: 'DIR-02',
-        description: 'Unite brilliant minds across disciplines and institutions into one cohesive squad.',
+        title: '02 — COLLABORATE',
+        code: 'PILLAR 02',
+        description:
+          'Bring together talented minds from different disciplines and institutions to exchange ideas and build stronger solutions.',
       },
       {
         id: 'create',
-        title: 'CREATE',
-        code: 'DIR-03',
-        description: 'Turn bold prototypes into functional, high-impact software and hardware.',
+        title: '03 — CREATE',
+        code: 'PILLAR 03',
+        description:
+          'Transform ideas into functional prototypes through hands-on development across software and hardware domains.',
       },
     ],
   },
@@ -213,77 +223,42 @@ export const eventConfig = {
   timeline: {
     heading: 'EVERY SECOND SHAPES A REALITY.',
     subheading:
-      'The Sacred Timeline of INCURSION 2027. Dates and times below are editable placeholders until the official schedule is finalised.',
+      'Official schedule for IN(C)URSION 2027 — a 12-hour national-level hackathon.',
     milestones: [
       {
         phase: '01',
-        name: 'Registration Opens',
-        date: 'Date TBA (Placeholder)',
-        time: 'Time TBA',
-        description: 'Multiverse portal opens for national team registrations.',
+        name: 'IN(C)URSION 2027 Launch',
+        date: '15 December 2026',
+        targetISO: '2026-12-15T00:00:00+05:30',
+        description: 'Official launch of IN(C)URSION 2027 and release of Software & Hardware problem statements.',
       },
       {
         phase: '02',
-        name: 'Registration Closes',
-        date: 'Date TBA (Placeholder)',
-        time: 'Time TBA',
-        description: 'Final deadline to submit team profiles and initial track proposals.',
+        name: 'PPT Submission Deadline',
+        date: '6 January 2027',
+        targetISO: '2027-01-06T23:59:59+05:30',
+        description: 'Final deadline for teams to submit their solution presentation decks.',
       },
       {
         phase: '03',
-        name: 'Shortlisting',
-        date: 'Date TBA (Placeholder)',
-        time: 'Time TBA',
-        description: 'Selected squads across Hardware and Software tracks are announced.',
+        name: 'Evaluation Begins',
+        date: '7 January 2027',
+        targetISO: '2027-01-07T00:00:00+05:30',
+        description: 'Jury review and shortlisting of submitted proposals across both tracks.',
       },
       {
         phase: '04',
-        name: 'Opening Ceremony',
-        date: 'Date TBA (Placeholder)',
-        time: 'Time TBA',
-        description: 'Official welcome and mission briefing at MITS Gwalior.',
+        name: 'Results Announcement',
+        date: '15 January 2027',
+        targetISO: '2027-01-15T12:00:00+05:30',
+        description: 'Announcement of shortlisted teams advancing to the offline finale.',
       },
       {
         phase: '05',
-        name: 'Hacking Begins',
-        date: 'Date TBA (Placeholder)',
-        time: 'Time TBA',
-        description: 'The build clock activates across all dimensions.',
-      },
-      {
-        phase: '06',
-        name: 'Mentorship Sessions',
-        date: 'Date TBA (Placeholder)',
-        time: 'Time TBA',
-        description: 'Technical reviews and guidance with domain mentors.',
-      },
-      {
-        phase: '07',
-        name: 'Project Submission',
-        date: 'Date TBA (Placeholder)',
-        time: 'Time TBA',
-        description: 'Final code freeze and prototype submission deadline.',
-      },
-      {
-        phase: '08',
-        name: 'Evaluation',
-        date: 'Date TBA (Placeholder)',
-        time: 'Time TBA',
-        description: 'Jury inspection and live demonstrations of working builds.',
-      },
-      {
-        phase: '09',
-        name: 'Final Presentation',
-        date: 'Date TBA (Placeholder)',
-        time: 'Time TBA',
-        description: 'Top finalists present their solutions on the main stage.',
-      },
-      {
-        phase: '10',
-        name: 'Closing Ceremony',
-        date: 'Date TBA (Placeholder)',
-        time: 'Time TBA',
-        description: 'Recognition of winners and conclusion of INCURSION 2027.',
+        name: 'Offline Hackathon — 12 Hours',
+        date: '23 January 2027',
+        targetISO: '2027-01-23T09:00:00+05:30',
+        description: '12-hour intensive offline build sprint, mentorship, and final evaluation at MITS Gwalior.',
       },
     ],
   },

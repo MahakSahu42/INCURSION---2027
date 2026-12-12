@@ -1,32 +1,44 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import { eventConfig } from '../data/eventConfig';
 
-function getTimeRemaining(targetISO) {
-  const total = Date.parse(targetISO) - Date.now();
-  if (Number.isNaN(total) || total <= 0) {
-    return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+function getNextMilestoneState(milestones) {
+  const now = Date.now();
+  const next = milestones.find((m) => Date.parse(m.targetISO) > now);
+
+  if (!next) {
+    return {
+      completed: true,
+      milestone: null,
+      timeLeft: { days: 0, hours: 0, minutes: 0, seconds: 0 },
+    };
   }
+
+  const diff = Math.max(0, Date.parse(next.targetISO) - now);
   return {
-    days: Math.floor(total / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((total / (1000 * 60 * 60)) % 24),
-    minutes: Math.floor((total / 1000 / 60) % 60),
-    seconds: Math.floor((total / 1000) % 60),
+    completed: false,
+    milestone: next,
+    timeLeft: {
+      days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+      hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+      minutes: Math.floor((diff / 1000 / 60) % 60),
+      seconds: Math.floor((diff / 1000) % 60),
+    },
   };
 }
 
 export default function Hero({ onRegisterClick }) {
   const navigate = useNavigate();
-  const [timeLeft, setTimeLeft] = useState(() =>
-    getTimeRemaining(eventConfig.countdown.targetDateISO)
+  const [countdownState, setCountdownState] = useState(() =>
+    getNextMilestoneState(eventConfig.timeline.milestones)
   );
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     const id = setInterval(() => {
-      setTimeLeft(getTimeRemaining(eventConfig.countdown.targetDateISO));
+      setCountdownState(getNextMilestoneState(eventConfig.timeline.milestones));
     }, 1000);
     return () => clearInterval(id);
   }, []);
@@ -38,6 +50,8 @@ export default function Hero({ onRegisterClick }) {
       y: ((e.clientY - rect.top) / rect.height - 0.5) * 18,
     });
   };
+
+  const { completed, milestone, timeLeft } = countdownState;
 
   const countdownUnits = [
     { label: 'DAYS', value: String(timeLeft.days).padStart(2, '0') },
@@ -52,7 +66,7 @@ export default function Hero({ onRegisterClick }) {
       onMouseMove={handleMouseMove}
       className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-16"
     >
-      {/* Subtle Gothic Throne & Runes Atmosphere Blended into Multiverse Backdrop */}
+      {/* Subtle Gothic Throne Atmosphere Blended into Multiverse Backdrop */}
       <div
         aria-hidden="true"
         style={{
@@ -62,7 +76,7 @@ export default function Hero({ onRegisterClick }) {
           maskImage:
             'radial-gradient(ellipse 85% 85% at 55% 50%, black 25%, transparent 85%)',
         }}
-        className="pointer-events-none absolute inset-0 opacity-30 transition-transform duration-300 ease-out"
+        className="pointer-events-none absolute inset-0 opacity-28 transition-transform duration-300 ease-out"
       >
         <img
           src={eventConfig.images.doomThrone}
@@ -79,10 +93,10 @@ export default function Hero({ onRegisterClick }) {
             initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="glass-panel-dark mb-5 inline-flex items-center gap-2.5 rounded-full border border-[#1B5E3A] px-4 py-1.5 shadow-[0_0_24px_rgba(27,94,58,0.45)]"
+            className="glass-panel-dark mb-5 inline-flex items-center gap-2.5 rounded-full border px-4 py-1.5"
           >
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#4ade80] shadow-[0_0_10px_#4ade80]" />
-            <span className="font-orbitron text-[11px] font-semibold tracking-[0.22em] text-[#A6B1AE] uppercase">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#27D982] shadow-[0_0_10px_#27D982]" />
+            <span className="text-xs font-medium tracking-[0.16em] text-[#AAB8B4] uppercase">
               {eventConfig.identity.eventType}
             </span>
           </motion.div>
@@ -91,7 +105,7 @@ export default function Hero({ onRegisterClick }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.08 }}
-            className="font-cinzel text-5xl font-black tracking-[0.08em] uppercase drop-shadow-[0_6px_30px_rgba(0,0,0,0.9)] sm:text-6xl md:text-7xl xl:text-8xl"
+            className="text-4xl font-bold tracking-tight text-[#F1F5F4] uppercase sm:text-6xl md:text-7xl"
           >
             <span className="text-doom-silver">{eventConfig.identity.name}</span>
           </motion.h1>
@@ -100,10 +114,10 @@ export default function Hero({ onRegisterClick }) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.18 }}
-            className="mt-4 font-cinzel text-lg font-bold tracking-[0.22em] text-[#4ade80] uppercase sm:text-2xl"
+            className="mt-4 text-lg font-semibold tracking-[0.16em] text-[#27D982] uppercase sm:text-2xl"
           >
             <p>{eventConfig.identity.taglineLine1}</p>
-            <p className="text-[#A6B1AE]">{eventConfig.identity.taglineLine2}</p>
+            <p className="text-[#AAB8B4]">{eventConfig.identity.taglineLine2}</p>
           </motion.div>
 
           {/* Organiser Details */}
@@ -111,16 +125,16 @@ export default function Hero({ onRegisterClick }) {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.28 }}
-            className="glass-panel-dark mt-6 inline-block rounded-xl border border-[#1B5E3A]/60 px-5 py-3"
+            className="glass-panel-dark mt-6 inline-block rounded-xl border px-5 py-3"
           >
-            <p className="font-orbitron text-[10px] tracking-[0.26em] text-[#4ade80] uppercase">
+            <p className="text-[11px] font-medium tracking-[0.18em] text-[#27D982] uppercase">
               ORGANISED BY
             </p>
-            <p className="mt-1 font-orbitron text-xs font-bold tracking-[0.16em] text-white uppercase sm:text-sm">
+            <p className="mt-1 text-sm font-semibold tracking-[0.08em] text-[#F1F5F4] uppercase">
               {eventConfig.identity.clubName}
             </p>
-            <p className="mt-0.5 font-sans text-xs tracking-[0.14em] text-[#A6B1AE] uppercase">
-              {eventConfig.identity.institutionShort}
+            <p className="mt-0.5 text-xs tracking-[0.1em] text-[#AAB8B4] uppercase">
+              {eventConfig.identity.institutionShort} • Software &amp; Hardware Tracks
             </p>
           </motion.div>
 
@@ -134,51 +148,62 @@ export default function Hero({ onRegisterClick }) {
             <button
               type="button"
               onClick={() => navigate('/about')}
-              className="glass-panel-dark group inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-[#A6B1AE]/45 px-7 py-4 font-orbitron text-xs font-bold tracking-[0.18em] text-[#E2E8F0] uppercase shadow-[0_0_24px_rgba(27,94,58,0.35)] transition hover:border-[#4ade80] hover:text-white sm:w-auto cursor-pointer"
+              className="glass-panel-dark group inline-flex w-full items-center justify-center gap-2.5 rounded-xl border px-7 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#F1F5F4] uppercase transition hover:border-[#27D982] sm:w-auto cursor-pointer"
             >
               <span>ENTER THE MULTIVERSE</span>
-              <ArrowRight className="h-4 w-4 text-[#4ade80] transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="h-4 w-4 text-[#27D982] transition-transform group-hover:translate-x-1" />
             </button>
 
             <button
               type="button"
               onClick={onRegisterClick}
-              className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-[#4ade80]/60 bg-gradient-to-r from-[#1B5E3A] via-[#154d2f] to-[#1B5E3A] px-8 py-4 font-orbitron text-xs font-bold tracking-[0.18em] text-white uppercase shadow-[0_0_32px_rgba(27,94,58,0.65)] transition hover:scale-[1.03] hover:shadow-[0_0_42px_rgba(74,222,128,0.5)] sm:w-auto cursor-pointer"
+              className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-[#27D982] bg-[#27D982] px-8 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#070A0D] uppercase shadow-[0_0_24px_rgba(39,217,130,0.3)] transition hover:bg-[#16A085] hover:text-[#F1F5F4] sm:w-auto cursor-pointer"
             >
-              <Sparkles className="h-4 w-4 text-[#4ade80]" />
+              <Sparkles className="h-4 w-4" />
               <span>REGISTER NOW</span>
             </button>
           </motion.div>
 
-          {/* Countdown Timer */}
+          {/* Dynamic Milestone Countdown Timer */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.46 }}
             className="mx-auto mt-10 max-w-lg lg:mx-0"
           >
-            <p className="mb-2.5 font-orbitron text-[10px] tracking-[0.22em] text-[#A6B1AE] uppercase">
-              {eventConfig.countdown.dateLabel}
-            </p>
-            <div className="grid grid-cols-4 gap-2.5 sm:gap-3.5">
-              {countdownUnits.map((unit) => (
-                <div
-                  key={unit.label}
-                  className="glass-panel-dark rounded-xl border border-[#1B5E3A]/65 px-2 py-3 text-center shadow-[0_0_20px_rgba(27,94,58,0.2)] sm:py-4"
-                >
-                  <div className="font-cinzel text-2xl font-black text-doom-silver sm:text-3xl">
-                    {unit.value}
-                  </div>
-                  <div className="mt-1 font-orbitron text-[9px] tracking-[0.2em] text-[#4ade80] uppercase">
-                    {unit.label}
-                  </div>
+            {completed ? (
+              <div className="glass-panel-dark flex items-center gap-3 rounded-xl border px-5 py-4">
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-[#27D982]" />
+                <p className="text-sm font-medium text-[#F1F5F4]">
+                  All IN(C)URSION 2027 milestones have been completed. Thank you for participating!
+                </p>
+              </div>
+            ) : (
+              <>
+                <p className="mb-2.5 text-xs font-medium tracking-[0.16em] text-[#27D982] uppercase">
+                  NEXT MILESTONE: {milestone.name} ({milestone.date})
+                </p>
+                <div className="grid grid-cols-4 gap-2.5 sm:gap-3.5">
+                  {countdownUnits.map((unit) => (
+                    <div
+                      key={unit.label}
+                      className="glass-panel-dark rounded-xl border px-2 py-3 text-center sm:py-4"
+                    >
+                      <div className="text-2xl font-bold text-[#F1F5F4] sm:text-3xl">
+                        {unit.value}
+                      </div>
+                      <div className="mt-1 text-[10px] font-medium tracking-[0.16em] text-[#27D982] uppercase">
+                        {unit.label}
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </>
+            )}
           </motion.div>
         </div>
 
-        {/* Right: Seamlessly Blended Doctor Doom (No Rectangular Borders) */}
+        {/* Right: Seamlessly Blended Doctor Doom */}
         <motion.div
           initial={{ opacity: 0, scale: 0.94, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -188,22 +213,19 @@ export default function Hero({ onRegisterClick }) {
           }}
           className="relative mx-auto w-full max-w-md transition-transform duration-300 ease-out lg:col-span-5 lg:max-w-none"
         >
-          {/* Rotating Dimensional Rings Behind Doom */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -inset-6 flex items-center justify-center"
           >
-            <div className="h-[92%] w-[92%] rounded-full border border-dashed border-[#4ade80]/30 animate-spin-slow" />
-            <div className="absolute h-[76%] w-[76%] rounded-full border border-[#1B5E3A]/55 animate-spin-reverse-slow" />
+            <div className="h-[92%] w-[92%] rounded-full border border-dashed border-[#27D982]/25 animate-spin-slow" />
+            <div className="absolute h-[76%] w-[76%] rounded-full border border-[#16A085]/35 animate-spin-reverse-slow" />
           </div>
 
-          {/* Emerald Radial Aura */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(27,94,58,0.55)_0%,rgba(74,222,128,0.14)_45%,transparent_75%)] blur-2xl"
+            className="pointer-events-none absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(39,217,130,0.3)_0%,rgba(22,160,133,0.12)_45%,transparent_75%)] blur-2xl"
           />
 
-          {/* Feathered Borderless Doctor Doom Artwork */}
           <div
             style={{
               WebkitMaskImage:
@@ -215,11 +237,11 @@ export default function Hero({ onRegisterClick }) {
           >
             <img
               src={eventConfig.images.doomCharacter}
-              alt="Doctor Doom — INCURSION 2027"
+              alt="Doctor Doom — IN(C)URSION 2027"
               className="aspect-[3/4] w-full object-cover object-top"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07080D] via-transparent to-[#07080D]/40" />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#07080D]/75 via-transparent to-[#07080D]/75" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070A0D] via-transparent to-[#070A0D]/40" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#070A0D]/75 via-transparent to-[#070A0D]/75" />
           </div>
         </motion.div>
       </div>

@@ -1,8 +1,12 @@
 import { motion } from 'framer-motion';
-import { Calendar, Clock, Sparkles } from 'lucide-react';
+import { Calendar, CheckCircle2, Sparkles } from 'lucide-react';
 import { eventConfig } from '../data/eventConfig';
 
 export default function Timeline() {
+  const now = Date.now();
+  const milestones = eventConfig.timeline.milestones;
+  const nextIndex = milestones.findIndex((m) => Date.parse(m.targetISO) > now);
+
   return (
     <section id="timeline" className="relative min-h-screen pt-28 pb-24">
       <div className="relative z-20 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -14,22 +18,20 @@ export default function Timeline() {
             transition={{ duration: 0.65 }}
             className="lg:col-span-7"
           >
-            <div className="glass-panel-dark mb-4 inline-flex items-center gap-2 rounded-full border border-[#F97316]/50 px-4 py-1.5 font-orbitron text-[11px] font-semibold tracking-[0.2em] text-[#F97316] uppercase">
-              <Sparkles className="h-3.5 w-3.5 text-[#22C55E]" />
-              DOCTOR STRANGE // SACRED TIMELINE
+            <div className="glass-panel-dark mb-4 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium tracking-[0.16em] text-[#27D982] uppercase">
+              <Sparkles className="h-3.5 w-3.5" />
+              OFFICIAL SCHEDULE // 12-HOUR HACKATHON
             </div>
 
-            <h1 className="font-cinzel text-3xl font-black tracking-wider text-white uppercase sm:text-4xl lg:text-5xl">
-              <span className="bg-gradient-to-r from-[#F97316] via-[#fbbf24] to-[#22C55E] bg-clip-text text-transparent">
-                {eventConfig.timeline.heading}
-              </span>
+            <h1 className="text-3xl font-bold tracking-tight text-[#F1F5F4] uppercase sm:text-4xl lg:text-5xl">
+              {eventConfig.timeline.heading}
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#AAB8B4] sm:text-lg">
               {eventConfig.timeline.subheading}
             </p>
           </motion.div>
 
-          {/* Doctor Strange + Rotating Eldritch Portal (Zero Rectangular Frame) */}
+          {/* Doctor Strange + Rotating Portal */}
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -40,13 +42,13 @@ export default function Timeline() {
               aria-hidden="true"
               className="pointer-events-none absolute -inset-6 flex items-center justify-center"
             >
-              <svg viewBox="0 0 200 200" className="h-full w-full animate-spin-slow opacity-55">
+              <svg viewBox="0 0 200 200" className="h-full w-full animate-spin-slow opacity-45">
                 <circle
                   cx="100"
                   cy="100"
                   r="92"
                   fill="none"
-                  stroke="#F97316"
+                  stroke="#27D982"
                   strokeWidth="1.5"
                   strokeDasharray="10 6 2 6"
                 />
@@ -55,7 +57,7 @@ export default function Timeline() {
                   cy="100"
                   r="76"
                   fill="none"
-                  stroke="#22C55E"
+                  stroke="#16A085"
                   strokeWidth="1.2"
                   strokeDasharray="20 12"
                 />
@@ -64,7 +66,7 @@ export default function Timeline() {
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(249,115,22,0.42)_0%,rgba(79,70,229,0.22)_50%,transparent_76%)] blur-2xl"
+              className="pointer-events-none absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(39,217,130,0.32)_0%,rgba(22,160,133,0.16)_50%,transparent_76%)] blur-2xl"
             />
 
             <div
@@ -78,25 +80,28 @@ export default function Timeline() {
             >
               <img
                 src={eventConfig.images.doctorStrange}
-                alt="Doctor Strange — The Sacred Timeline"
+                alt="Doctor Strange — Official Schedule"
                 className="aspect-[16/10] w-full object-cover object-center"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07080D] via-transparent to-[#07080D]/40" />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#07080D]/75 via-transparent to-[#07080D]/75" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070A0D] via-transparent to-[#070A0D]/40" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#070A0D]/75 via-transparent to-[#070A0D]/75" />
             </div>
           </motion.div>
         </div>
 
-        {/* 10 Milestones Spine */}
+        {/* Connected Vertical Timeline (5 Official Milestones) */}
         <div className="relative">
           <div
             aria-hidden="true"
-            className="absolute top-0 bottom-0 left-5 w-[2px] bg-gradient-to-b from-[#F97316] via-[#fbbf24] to-[#22C55E] md:left-1/2 md:-translate-x-1/2"
+            className="absolute top-0 bottom-0 left-5 w-[2px] bg-gradient-to-b from-[#27D982] via-[#16A085] to-[#27D982]/30 md:left-1/2 md:-translate-x-1/2"
           />
 
           <div className="space-y-8">
-            {eventConfig.timeline.milestones.map((item) => {
-              const isLeft = Number(item.phase) % 2 === 1;
+            {milestones.map((item, idx) => {
+              const isCompleted = Date.parse(item.targetISO) <= now;
+              const isUpcoming = idx === nextIndex;
+              const isLeft = idx % 2 === 0;
+
               return (
                 <motion.div
                   key={item.phase}
@@ -108,12 +113,26 @@ export default function Timeline() {
                     isLeft ? 'md:flex-row' : 'md:flex-row-reverse'
                   }`}
                 >
-                  {/* Time Stone Node */}
+                  {/* Milestone Node */}
                   <div
                     aria-hidden="true"
-                    className="absolute top-6 left-5 z-10 flex h-5 w-5 -translate-x-1/2 items-center justify-center rounded-full border-2 border-[#F97316] bg-[#07080D] shadow-[0_0_16px_#22C55E] md:top-1/2 md:left-1/2 md:-translate-y-1/2"
+                    className={`absolute top-6 left-5 z-10 flex h-5 w-5 -translate-x-1/2 items-center justify-center rounded-full border-2 bg-[#070A0D] md:top-1/2 md:left-1/2 md:-translate-y-1/2 ${
+                      isUpcoming
+                        ? 'border-[#27D982] shadow-[0_0_18px_#27D982]'
+                        : isCompleted
+                        ? 'border-[#16A085]'
+                        : 'border-[#AAB8B4]/50'
+                    }`}
                   >
-                    <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
+                    <span
+                      className={`h-2 w-2 rounded-full ${
+                        isUpcoming
+                          ? 'animate-pulse bg-[#27D982]'
+                          : isCompleted
+                          ? 'bg-[#16A085]'
+                          : 'bg-[#AAB8B4]/50'
+                      }`}
+                    />
                   </div>
 
                   <div
@@ -121,31 +140,50 @@ export default function Timeline() {
                       isLeft ? 'md:text-right' : 'md:text-left'
                     }`}
                   >
-                    <div className="glass-panel-dark rounded-2xl border border-[#F97316]/35 p-6 transition duration-300 hover:border-[#22C55E]/70 hover:shadow-[0_0_28px_rgba(34,197,94,0.18)]">
-                      <span className="inline-block rounded-md border border-[#F97316]/45 bg-[#F97316]/15 px-2.5 py-0.5 font-orbitron text-[10px] font-bold tracking-widest text-[#F97316]">
-                        MILESTONE {item.phase}
-                      </span>
-
-                      <h3 className="mt-2 font-cinzel text-lg font-bold tracking-wide text-white uppercase sm:text-xl">
-                        {item.name}
-                      </h3>
-
+                    <div
+                      className={`glass-panel-dark rounded-2xl border p-6 transition duration-300 ${
+                        isUpcoming
+                          ? 'border-[#27D982] shadow-[0_0_28px_rgba(39,217,130,0.22)]'
+                          : isCompleted
+                          ? 'border-[#16A085]/50 opacity-85'
+                          : 'hover:border-[#27D982]/60'
+                      }`}
+                    >
                       <div
-                        className={`mt-2 flex flex-wrap items-center gap-4 font-orbitron text-[11px] text-[#22C55E] ${
+                        className={`flex flex-wrap items-center gap-2 ${
                           isLeft ? 'md:justify-end' : 'md:justify-start'
                         }`}
                       >
-                        <span className="inline-flex items-center gap-1.5">
-                          <Calendar className="h-3.5 w-3.5" />
-                          {item.date}
+                        <span className="rounded-md border border-[#27D982]/35 bg-[#27D982]/10 px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-[#27D982]">
+                          MILESTONE {item.phase}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 text-[#F97316]">
-                          <Clock className="h-3.5 w-3.5" />
-                          {item.time}
-                        </span>
+                        {isUpcoming && (
+                          <span className="rounded-md bg-[#27D982] px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#070A0D] uppercase">
+                            UPCOMING
+                          </span>
+                        )}
+                        {isCompleted && (
+                          <span className="inline-flex items-center gap-1 rounded-md border border-[#16A085]/40 bg-[#16A085]/15 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#27D982] uppercase">
+                            <CheckCircle2 className="h-3 w-3" />
+                            COMPLETED
+                          </span>
+                        )}
                       </div>
 
-                      <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                      <h2 className="mt-2.5 text-lg font-bold tracking-wide text-[#F1F5F4] uppercase sm:text-xl">
+                        {item.name}
+                      </h2>
+
+                      <div
+                        className={`mt-2 flex items-center gap-2 text-xs font-semibold text-[#27D982] ${
+                          isLeft ? 'md:justify-end' : 'md:justify-start'
+                        }`}
+                      >
+                        <Calendar className="h-3.5 w-3.5" />
+                        <span>{item.date}</span>
+                      </div>
+
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#AAB8B4]">
                         {item.description}
                       </p>
                     </div>

@@ -1,66 +1,56 @@
 @import "tailwindcss";
 
 @theme {
-  --font-cinzel: "Cinzel", serif;
-  --font-orbitron: "Orbitron", sans-serif;
   --font-sans: "Space Grotesk", sans-serif;
 }
 
 @layer base {
-  html {
-    font-family: var(--font-sans);
-    background-color: #07080d;
-    color: #f8fafc;
+  html,
+  body {
+    font-family: "Space Grotesk", sans-serif;
+    background-color: #070a0d;
+    color: #f1f5f4;
     scroll-behavior: smooth;
     overflow-x: hidden;
   }
 
-  body {
-    background-color: #07080d;
-    overflow-x: hidden;
+  h1, h2, h3, h4, h5, h6, button, input, textarea, select, a, span, p, div {
+    font-family: "Space Grotesk", sans-serif;
   }
 }
 
-.font-cinzel {
-  font-family: var(--font-cinzel);
-}
-
-.font-orbitron {
-  font-family: var(--font-orbitron);
-}
-
-/* Custom Multiverse Scrollbar */
+/* Unified Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #07080d;
+  background: #070a0d;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #1b5e3a, #38bdf8, #c8102e, #7e22ce);
+  background: linear-gradient(180deg, #27d982, #16a085);
   border-radius: 9999px;
 }
 
-/* Frosted Dark Glass Panel */
+/* Unified Frosted Card Surface */
 .glass-panel-dark {
-  background: rgba(15, 18, 28, 0.7);
+  background: rgba(18, 27, 32, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(39, 217, 130, 0.25);
 }
 
-/* Metallic Silver Typography (Doctor Doom) */
+/* Subtle Metallic Silver-White Heading */
 .text-doom-silver {
-  background: linear-gradient(180deg, #ffffff 0%, #d4dcd9 42%, #8c9995 75%, #c7d1ce 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f4 55%, #aab8b4 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Metallic Gold Typography */
 .text-metallic-gold {
-  background: linear-gradient(180deg, #fff6d6 0%, #f2a900 52%, #b47300 100%);
+  background: linear-gradient(180deg, #f1f5f4 0%, #27d982 65%, #16a085 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -70,19 +60,12 @@
 .bg-multiverse-grid {
   background-size: 48px 48px;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-}
-
-.bg-tactical-grid {
-  background-size: 44px 44px;
-  background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(39, 217, 130, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(39, 217, 130, 0.04) 1px, transparent 1px);
 }
 
 .bg-wakanda-pattern {
-  background-image: radial-gradient(rgba(192, 132, 252, 0.14) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(39, 217, 130, 0.12) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -119,7 +102,7 @@
     transform: scale(1.06) translate3d(0, 0, 0);
   }
   50% {
-    transform: scale(1.12) translate3d(-1.5%, -1.5%, 0);
+    transform: scale(1.11) translate3d(-1.5%, -1.5%, 0);
   }
 }
 
